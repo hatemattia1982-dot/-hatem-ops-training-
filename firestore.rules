@@ -71,6 +71,17 @@ service cloud.firestore {
     }
 
     // ===================== التطبيق العملي: تمارين المتدرب — يراها صاحبها والمدرب =====================
+    // ===================== حقيبة مدير التشغيل: نماذج عمل شخصية — يراها صاحبها والمدرب =====================
+    match /toolkit/{id} {
+      allow read: if isAdmin() || (isActiveTrainee() && resource.data.createdBy.uid == request.auth.uid);
+      allow create: if isAdmin() || (isActiveTrainee() && request.resource.data.createdBy.uid == request.auth.uid);
+      allow update: if isAdmin()
+        || (isActiveTrainee()
+            && resource.data.createdBy.uid == request.auth.uid
+            && request.resource.data.createdBy.uid == resource.data.createdBy.uid);
+      allow delete: if isAdmin() || (isActiveTrainee() && resource.data.createdBy.uid == request.auth.uid);
+    }
+
     match /checklists/{id} {
       allow read: if isAdmin() || (isActiveTrainee() && resource.data.createdBy.uid == request.auth.uid);
       allow create: if isAdmin()
