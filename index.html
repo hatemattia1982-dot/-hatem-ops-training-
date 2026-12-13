@@ -674,7 +674,7 @@ body:not(.locked) #content{padding-top:64px}
 
 
 /* ============ المرحلة 2 (ب): التطبيق العملي — قوائم الفحص · سجل الانحرافات · مؤشرات الأداء ============ */
-#practice-view{display:none;max-width:1200px;margin:0 auto;padding:76px 16px 90px;position:relative;z-index:1}
+#practice-view,#tools-view{display:none;max-width:1200px;margin:0 auto;padding:76px 16px 90px;position:relative;z-index:1}
 .pr-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .pr-tabs button{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:9px 18px;font-family:inherit;font-weight:700;cursor:pointer;color:var(--ink-soft);font-size:14px}
 .pr-tabs button.on{background:var(--red);color:#fff;border-color:var(--red)}
@@ -772,6 +772,78 @@ body:not(.locked) #content{padding-top:64px}
 .dev-src{background:#eef6f7;border:1px solid #2b93a0;color:#14545c;border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:700;margin-top:12px}
 @media(max-width:640px){.chk-item .cn{min-width:100%}.kpi-t th:nth-child(3),.kpi-t td:nth-child(3){display:none}}
 @media print{#practice-view{display:none!important}}
+/* ===== حقيبة مدير التشغيل ===== */
+.og-hero{background:linear-gradient(135deg,var(--red-dark),var(--red));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:16px}
+.og-hero h1{font-family:'Cairo',sans-serif;font-size:24px;margin-bottom:4px}
+.og-hero p{font-size:14px;opacity:.92;max-width:760px}
+.og-grp{margin-bottom:20px}
+.og-grp h2{font-family:'Cairo',sans-serif;font-size:18px;color:var(--red);margin-bottom:10px}
+.og-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.og-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.og-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(11,53,60,.12)}
+.og-card .og-ic{font-size:28px;line-height:1.2}
+.og-card h3{font-size:15.5px;color:var(--ink);margin:4px 0 2px}
+.og-card p{font-size:12.5px;color:var(--ink-soft);line-height:1.7;flex:1}
+.og-n{display:inline-block;background:var(--beige-deep);color:var(--red);border-radius:10px;font-size:11px;padding:0 7px;margin-inline-start:6px;vertical-align:middle}
+.og-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.og-btns button,.og-db button{background:var(--red);color:#fff;border:none;border-radius:9px;padding:7px 12px;font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer}
+.og-btns button.sec,.og-db button.sec{background:var(--beige-deep);color:var(--ink)}
+.og-db b{color:var(--red)}
+.og-intro{font-size:13.5px;color:var(--ink-soft)}
+.og-mod{display:inline-block;background:var(--beige);border:1px solid var(--line);border-radius:16px;padding:2px 10px;font-size:12px;color:var(--red);cursor:pointer;margin:2px 0;font-weight:700}
+.og-mod:hover{background:var(--beige-deep)}
+.og-hint{font-weight:500;color:var(--ink-soft);font-size:12px;margin-inline-start:8px}
+.og-tw{overflow-x:auto}
+.og-t{width:100%;border-collapse:collapse;min-width:640px}
+.og-t th{background:var(--beige-deep);font-size:12px;padding:6px;text-align:right;color:var(--ink-soft)}
+.og-t td{border-bottom:1px solid var(--line);padding:4px 3px}
+.og-t input,.og-t select{width:100%;padding:6px 7px;border:1px solid var(--line);border-radius:7px;font-family:inherit;font-size:13px;background:#fff;min-width:56px}
+.og-t .og-i{color:var(--ink-soft);font-size:12px;text-align:center}
+.og-calc{display:block;font-weight:700;color:var(--red);font-size:13px;white-space:nowrap}
+.og-calc.bad{color:#9c231b}.og-calc.ok{color:#1d5a35}
+.og-tot td{background:var(--beige);font-size:13.5px}.og-tot b{color:var(--red)}
+.og-add{margin-top:8px;background:transparent;border:1.5px dashed var(--line);border-radius:9px;padding:7px 14px;font-family:inherit;font-weight:700;color:var(--red);cursor:pointer}
+.og-cs{font-weight:800;color:var(--red);font-size:13.5px;margin:12px 0 4px}
+.og-ci{display:grid;grid-template-columns:1fr auto minmax(150px,32%);gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.og-ci.bad .q{color:#9c231b;font-weight:700}
+.og-ci input{padding:6px 9px;border:1px solid var(--line);border-radius:7px;font-family:inherit;font-size:13px}
+.og-rb,.og-sb{display:inline-flex;gap:4px}
+.og-rb button,.og-sb button{min-width:34px;height:32px;border:1px solid var(--line);border-radius:8px;background:#fff;font-family:inherit;font-weight:800;cursor:pointer;color:var(--ink-soft)}
+.og-rb button.ok.on{background:#1d5a35;color:#fff;border-color:#1d5a35}
+.og-rb button.no.on{background:#9c231b;color:#fff;border-color:#9c231b}
+.og-rb button.na.on{background:#7a7068;color:#fff;border-color:#7a7068}
+.og-sb button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.og-si{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.og-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.og-sv{background:var(--beige);border-radius:12px;padding:10px 12px;border-inline-start:4px solid var(--line)}
+.og-sv b{display:block;font-family:'Cairo',sans-serif;font-size:19px;color:var(--ink)}
+.og-sv b small{font-size:12px;color:var(--ink-soft)}
+.og-sv span{font-size:12px;color:var(--ink-soft)}
+.og-sv.ok{border-color:#1d5a35}.og-sv.bad{border-color:#9c231b}.og-sv.warn{border-color:#a3690f}
+.og-recs{display:grid;gap:8px}
+.og-rec{display:flex;align-items:center;gap:12px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
+.og-rec:hover{border-color:var(--red)}
+.og-rec .ic{font-size:24px}
+.og-rec div{flex:1;min-width:0}.og-rec b{display:block;font-size:14px}.og-rec small{color:var(--ink-soft);font-size:12px}
+.og-pill{font-size:12px;border-radius:14px;padding:3px 10px;background:var(--beige);white-space:nowrap}
+.og-pill.bad{background:#fbe9e7;color:#9c231b}.og-pill.ok{background:#e6f1ea;color:#1d5a35}.og-pill.warn{background:#fbf1de;color:#8a5a00}
+.og-kts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.og-kt{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px 14px;border-top:4px solid var(--line)}
+.og-kt.ok{border-top-color:#1d5a35}.og-kt.bad{border-top-color:#9c231b}
+.og-kt span{display:block;font-size:12.5px;color:var(--ink-soft)}
+.og-kt b{display:block;font-family:'Cairo',sans-serif;font-size:24px;color:var(--ink);line-height:1.4}
+.og-kt b small{font-size:12px;color:var(--ink-soft)}
+.og-kt i{font-style:normal;font-size:12px;font-weight:700;color:var(--ink-soft)}
+.og-kt i.ok{color:#1d5a35}.og-kt i.bad{color:#9c231b}
+.og-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:12px}
+.og-charts .kchart{margin-bottom:0}
+.og-lg{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--ink-soft)}
+.og-lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.og-tbl-d{margin-top:14px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.og-tbl-d summary{cursor:pointer;font-weight:700;color:var(--red)}
+.og-tbl-d td{text-align:center;padding:6px}
+@media(max-width:640px){.og-ci{grid-template-columns:1fr auto}.og-ci input{grid-column:1/-1}.og-si{flex-wrap:wrap}}
+@media print{#tools-view{display:none!important}}
 
 
 /* ============ المرحلة 3: الدعم والاستفسارات — التذاكر · الأسئلة الشائعة · الردود الجاهزة ============ */
@@ -2377,6 +2449,7 @@ details.pf-d[open] summary .arr{transform:rotate(180deg)}
 <div id="ops-view"></div>
 <div id="posters-view"></div>
 <div id="practice-view"></div>
+<div id="tools-view"></div>
 <div id="support-view"></div>
 <div id="profile-view"></div>
 <div id="imodal"><div class="imod" id="imod-box"></div></div>
@@ -2950,6 +3023,7 @@ const TOUR_STEPS=[
  {t:'📘 «الدليل التدريبي» هو قلب البرنامج: وحدات متتابعة، وفي نهاية كل وحدة اختبار — اجتزه بـ 80% فأكثر لتنتقل لما بعده.',go:'manual',b:'افتح الدليل'},
  {t:'🍽️ «مكتبة الأصناف» و«الإجراءات التشغيلية» و«الملصقات»: مراجع جاهزة تتدرب منها، ويمكنك طباعتها للتعليق في الفرع.',go:'ops',b:'شاهد الإجراءات'},
  {t:'🧪 «التطبيق العملي»: نفّذ قوائم فحص حقيقية، وسجّل الانحرافات، وتتبّع المؤشرات — والمدرب يقيّم عملك.',go:'practice',b:'افتح التطبيق العملي'},
+ {t:'🧰 «حقيبة مدير التشغيل»: 16 نموذج عمل جاهز (تقرير يومي، جرد، هدر، ورديات، تقييمات…) تحفظها أو تطبعها، ولوحة مؤشرات أسبوعية تُرسم تلقائيًا من تقاريرك.',go:'tools',b:'افتح الحقيبة'},
  {t:'🎫 تحتاج مساعدة؟ افتح تذكرة من «الدعم» وسيصلك الرد في الإشعارات 🔔. وفي «ملف المتدرب» ترى رحلتك نحو الاعتماد وأوسمتك 🏅.',go:'profile',b:'افتح ملفي'},
  {t:'جاهز! ابدأ من الوحدة الأولى، والصفحة الرئيسية تلخّص لك كل شيء 😊 بالتوفيق يا {n}!'}
 ];
@@ -3021,12 +3095,13 @@ function renderNav(){
     '<span class="nv" id="nv-ops" onclick="showView(\'ops\')">الإجراءات التشغيلية</span>'+
     '<span class="nv" id="nv-posters" onclick="showView(\'posters\')">مكتبة الملصقات</span>'+
     '<span class="nv" id="nv-practice" onclick="showView(\'practice\')">التطبيق العملي</span>'+
+    '<span class="nv" id="nv-tools" onclick="showView(\'tools\')">حقيبة مدير التشغيل</span>'+
     '<span class="nv" id="nv-support" onclick="showView(\'support\')">الدعم<span class="nvc" id="nv-support-c"></span></span>'+
     '<span class="nv" id="nv-profile" onclick="showView(\'profile\')">ملف المتدرب<span class="nvc" id="nv-profile-c"></span></span>'+
     '<span class="nbell" id="nbell" onclick="toggleNPanel(event)" title="الإشعارات">🔔<span class="cnt" id="ncnt"></span></span>';
 }
 function showView(v){
-  ['home','manual','items','ops','posters','practice','support','profile'].forEach(x=>{
+  ['home','manual','items','ops','posters','practice','tools','support','profile'].forEach(x=>{
     const nv=document.getElementById('nv-'+x); if(nv)nv.classList.toggle('on',v===x);
   });
   document.getElementById('content').style.display=v==='manual'?'':'none';
@@ -3035,6 +3110,7 @@ function showView(v){
   document.getElementById('ops-view').style.display=v==='ops'?'block':'none';
   document.getElementById('posters-view').style.display=v==='posters'?'block':'none';
   document.getElementById('practice-view').style.display=v==='practice'?'block':'none';
+  document.getElementById('tools-view').style.display=v==='tools'?'block':'none';
   document.getElementById('support-view').style.display=v==='support'?'block':'none';
   document.getElementById('profile-view').style.display=v==='profile'?'block':'none';
   closeNPanel();
@@ -3044,6 +3120,7 @@ function showView(v){
   if(v==='ops') p=loadSops();
   if(v==='posters') loadPosters();
   if(v==='practice') p=loadPractice();
+  if(v==='tools') p=loadTools();
   if(v==='support') p=loadSupport();
   if(v==='profile') p=loadProfile();
   window.scrollTo(0,0);
@@ -5015,6 +5092,462 @@ function exTitle(col,r){
 function exByName(r){return escH((r.createdBy&&r.createdBy.name)||'');}
 
 /* ==== التحميل والعرض ==== */
+/* حقيبة مدير التشغيل */
+/* =====================================================================
+   حقيبة مدير التشغيل — نماذج عملية جاهزة + لوحة مؤشرات أسبوعية
+   مجموعة Firestore: toolkit (يراها صاحبها والمدرب)
+   ===================================================================== */
+const OG_GRP=[
+  {k:'rep',t:'المتابعة والتقارير',ic:'📊'},
+  {k:'inv',t:'المخزون والمشتريات',ic:'📦'},
+  {k:'chk',t:'قوائم الفحص اليومية',ic:'✅'},
+  {k:'team',t:'الفريق والجودة',ic:'👥'}
+];
+const OG_DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+const OG_LIM=['تبريد 0–5°م','تجميد −18°م أو أقل','حفظ ساخن 63°م أو أكثر'];
+function ogF(k,l,t,o){return {k:k,l:l,t:t||'text',o:o};}
+function ogN(v){
+  if(v==null) return null;
+  const s=String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/[,،\s]/g,'');
+  if(s==='') return null; const n=parseFloat(s); return isNaN(n)?null:n;
+}
+function ogDiv(a,b){a=ogN(a);b=ogN(b);return (a==null||!b)?null:a/b;}
+function ogPct(a,b){const r=ogDiv(a,b);return r==null?null:r*100;}
+function ogHrs(s){
+  s=String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  const re=/(\d{1,2})(?:[:.](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[:.](\d{2}))?/g; let m,t=0;
+  while((m=re.exec(s))){let a=+m[1]+(+m[2]||0)/60,b=+m[3]+(+m[4]||0)/60,d=b-a; if(d<=0)d+=24; t+=d;}
+  return t;
+}
+function ogTempOk(lim,v){
+  v=ogN(v); if(v==null) return null;
+  if(lim===OG_LIM[1]) return v<=-18;
+  if(lim===OG_LIM[2]) return v>=63;
+  return v>=0&&v<=5;
+}
+function ogScorePct(d,n){const s=(d.scores||[]).filter(x=>x);return s.length?{pct:s.reduce((a,b)=>a+b,0)/(5*n)*100,done:s.length}:null;}
+function ogChkSum(d,n){
+  const c=d.checks||[]; let ok=0,no=0,na=0; c.forEach(x=>{if(!x)return; if(x.r==='ok')ok++; else if(x.r==='no')no++; else if(x.r==='na')na++;});
+  return [{l:'مطابق',v:ok},{l:'غير مطابق',v:no,ev:no?'bad':''},{l:'لا ينطبق',v:na},{l:'نسبة المطابقة',v:(ok+no)?ok/(ok+no)*100:null,u:'%',ev:(ok+no)?(no?'bad':'ok'):''},{l:'بنود بلا إجابة',v:n-ok-no-na,ev:(n-ok-no-na)?'warn':''}];
+}
+function ogTg(){let t={labor:25,waste:2,food:32,splh:''};try{Object.assign(t,JSON.parse(localStorage.getItem('hops_og_tg')||'{}'));}catch(e){}return t;}
+function ogEv(v,tg,dir){if(v==null||tg===''||tg==null||isNaN(tg))return '';return (dir==='high'?v>=tg:v<=tg)?'ok':'bad';}
+
+const OG_FORMS=[
+/* ---------- المتابعة والتقارير ---------- */
+{k:'daily',g:'rep',ic:'🧾',t:'التقرير اليومي',d:'أرقام اليوم وأحداثه في صفحة واحدة — ومنه تُبنى لوحة المؤشرات الأسبوعية تلقائيًا',mod:['m19','m27'],
+ fields:[ogF('date','التاريخ','date'),ogF('branch','الفرع'),ogF('mgr','مدير الوردية'),
+   ogF('sales','صافي المبيعات (ر.س)','num'),ogF('inv','عدد الفواتير','num'),ogF('guests','عدد الضيوف','num'),
+   ogF('lh','ساعات عمل الفريق الفعلية','num'),ogF('lc','تكلفة العمالة (ر.س)','num'),ogF('waste','قيمة الهدر (ر.س)','num'),
+   ogF('cogs','تكلفة المواد المستهلكة (ر.س) — اختياري','num'),ogF('cmp','عدد الشكاوى','num'),ogF('svc','متوسط زمن الخدمة (دقيقة)','num')],
+ notes:[['events','أبرز أحداث اليوم'],['issues','مشاكل اليوم والإجراء المتخذ'],['plan','خطة الغد والمتابعة المطلوبة']],
+ sum:d=>{const f=d.f||{},T=ogTg();const lp=ogPct(f.lc,f.sales),wp=ogPct(f.waste,f.sales),fp=ogPct(f.cogs,f.sales),sp=ogDiv(f.sales,f.lh);
+   return [{l:'متوسط الفاتورة',v:ogDiv(f.sales,f.inv),u:'ر.س'},{l:'نسبة العمالة',v:lp,u:'%',ev:ogEv(lp,T.labor)},{l:'المبيعات لكل ساعة عمل SPLH',v:sp,u:'ر.س',ev:ogEv(sp,ogN(T.splh),'high')},
+     {l:'نسبة الهدر',v:wp,u:'%',ev:ogEv(wp,T.waste)},{l:'نسبة تكلفة المواد',v:fp,u:'%',ev:ogEv(fp,T.food)}];}},
+{k:'dash',g:'rep',ic:'📈',t:'لوحة المؤشرات الأسبوعية',d:'تُحسب تلقائيًا من تقاريرك اليومية: المبيعات، متوسط الفاتورة، العمالة، الهدر، SPLH — مع المقارنة بالأسبوع السابق',mod:['m20'],special:'dash'},
+{k:'actions',g:'rep',ic:'🎯',t:'متابعة الإجراءات المفتوحة',d:'كل إجراء خرج من تدقيق أو شكوى أو اجتماع: مَن المسؤول، ومتى الموعد، وهل أُغلق؟',mod:['m18'],
+ fields:[ogF('date','تاريخ التحديث','date'),ogF('branch','الفرع')],
+ tbl:{t:'الإجراءات',rows:8,cols:[{k:'a',l:'الإجراء المطلوب',w:'30%'},{k:'src',l:'المصدر',t:'sel',o:['تدقيق','شكوى عميل','اجتماع','انحراف','صيانة','أخرى']},{k:'who',l:'المسؤول'},{k:'due',l:'الموعد',t:'date'},{k:'st',l:'الحالة',t:'sel',o:['مفتوح','جارٍ','مغلق']},{k:'n',l:'ملاحظة'}]},
+ sum:d=>{const r=(d.rows||[]).filter(x=>x.a);const td=todayISO();const op=r.filter(x=>x.st!=='مغلق');const late=op.filter(x=>x.due&&x.due<td).length;
+   return [{l:'إجمالي الإجراءات',v:r.length},{l:'مفتوحة / جارية',v:op.length,ev:op.length?'warn':''},{l:'متأخرة عن موعدها',v:late,ev:late?'bad':'ok'},{l:'مغلقة',v:r.length-op.length}];}},
+{k:'meeting',g:'rep',ic:'🗒️',t:'محضر الاجتماع',d:'اجتماع بلا محضر يُنسى: الحضور، ما نوقش، القرارات مع مسؤول وموعد لكل قرار',mod:['m6','m22'],
+ fields:[ogF('date','التاريخ','date'),ogF('time','الوقت','time'),ogF('type','نوع الاجتماع','sel',['اجتماع ما قبل الوردية','اجتماع أسبوعي','اجتماع شهري','اجتماع طارئ']),ogF('branch','الفرع / المكان'),ogF('chair','رئيس الاجتماع')],
+ notes:[['att','الحضور'],['agenda','جدول الأعمال'],['disc','أهم ما نوقش']],
+ tbl:{t:'القرارات والمهام',rows:6,cols:[{k:'a',l:'القرار / المهمة',w:'45%'},{k:'who',l:'المسؤول'},{k:'due',l:'الموعد',t:'date'}]},
+ notes2:[['next','موعد الاجتماع القادم وما يُتابع فيه']],
+ sum:d=>{const r=(d.rows||[]).filter(x=>x.a);const nw=r.filter(x=>!x.who||!x.due).length;return [{l:'عدد القرارات',v:r.length},{l:'قرارات بلا مسؤول أو موعد',v:nw,ev:nw?'bad':(r.length?'ok':'')}];}},
+/* ---------- المخزون والمشتريات ---------- */
+{k:'waste',g:'inv',ic:'🗑️',t:'سجل الهدر',d:'سجّل كل هدر بقيمته وسببه — السبب المتكرر هو ما يجب علاجه',mod:['m11'],
+ fields:[ogF('date','التاريخ','date'),ogF('branch','الفرع'),ogF('by','سجّله')],
+ tbl:{t:'الأصناف المهدرة',rows:8,cols:[{k:'it',l:'الصنف',w:'22%'},{k:'q',l:'الكمية',t:'num'},{k:'u',l:'الوحدة'},{k:'p',l:'سعر الوحدة',t:'num'},{k:'v',l:'القيمة',t:'calc',f:r=>{const q=ogN(r.q),p=ogN(r.p);return q!=null&&p!=null?q*p:null;}},
+   {k:'why',l:'السبب',t:'sel',o:['انتهاء صلاحية','تلف في التخزين','خطأ تحضير','زيادة إنتاج','مرتجع عميل','سقوط / كسر','أخرى']},{k:'who',l:'المسؤول'}],tot:['v']},
+ sum:d=>{const r=(d.rows||[]).filter(x=>x.it);const by={};let t=0;r.forEach(x=>{const v=(ogN(x.q)||0)*(ogN(x.p)||0);t+=v;if(x.why)by[x.why]=(by[x.why]||0)+v;});
+   const top=Object.keys(by).sort((a,b)=>by[b]-by[a])[0];return [{l:'عدد الأصناف',v:r.length},{l:'إجمالي قيمة الهدر',v:t,u:'ر.س',ev:t?'bad':''},{l:'أكبر سبب',s:top?top+' ('+fmtN(by[top])+' ر.س)':'—'}];}},
+{k:'count',g:'inv',ic:'📋',t:'ورقة الجرد',d:'الرصيد الدفتري مقابل الفعلي — الفرق بالكمية وبالقيمة',mod:['m7'],
+ fields:[ogF('date','التاريخ','date'),ogF('branch','الفرع'),ogF('type','نوع الجرد','sel',['يومي (أصناف عالية القيمة)','أسبوعي','شهري']),ogF('by','القائم بالجرد')],
+ tbl:{t:'الأصناف',rows:10,cols:[{k:'it',l:'الصنف',w:'22%'},{k:'u',l:'الوحدة'},{k:'bk',l:'الرصيد الدفتري',t:'num'},{k:'ac',l:'الفعلي',t:'num'},{k:'df',l:'الفرق',t:'calc',f:r=>{const a=ogN(r.ac),b=ogN(r.bk);return a!=null&&b!=null?a-b:null;}},
+   {k:'p',l:'سعر الوحدة',t:'num'},{k:'dv',l:'قيمة الفرق',t:'calc',f:r=>{const a=ogN(r.ac),b=ogN(r.bk),p=ogN(r.p);return a!=null&&b!=null&&p!=null?(a-b)*p:null;}}],tot:['dv']},
+ sum:d=>{const r=(d.rows||[]).filter(x=>x.it);let t=0,n=0;r.forEach(x=>{const a=ogN(x.ac),b=ogN(x.bk),p=ogN(x.p)||0;if(a!=null&&b!=null&&a!==b){n++;t+=(a-b)*p;}});
+   return [{l:'أصناف مجرودة',v:r.length},{l:'أصناف بها فرق',v:n,ev:n?'warn':(r.length?'ok':'')},{l:'صافي قيمة الفرق',v:t,u:'ر.س',ev:t<0?'bad':''}];}},
+{k:'po',g:'inv',ic:'🛒',t:'طلب شراء',d:'اطلب على أساس الحد المعياري (Par) لا على التخمين: المطلوب = الحد − الرصيد',mod:['m7'],
+ fields:[ogF('date','تاريخ الطلب','date'),ogF('branch','الفرع'),ogF('sup','المورد'),ogF('need','مطلوب التوريد في','date')],
+ tbl:{t:'الأصناف',rows:8,cols:[{k:'it',l:'الصنف',w:'22%'},{k:'u',l:'الوحدة'},{k:'oh',l:'الرصيد الحالي',t:'num'},{k:'par',l:'الحد المعياري Par',t:'num'},{k:'sg',l:'المقترح',t:'calc',f:r=>{const a=ogN(r.par),b=ogN(r.oh);return a!=null&&b!=null?Math.max(a-b,0):null;}},
+   {k:'q',l:'الكمية المطلوبة',t:'num'},{k:'p',l:'السعر التقديري',t:'num'},{k:'tt',l:'الإجمالي',t:'calc',f:r=>{const q=ogN(r.q),p=ogN(r.p);return q!=null&&p!=null?q*p:null;}}],tot:['tt']},
+ notes:[['note','ملاحظات للمورد']],
+ sum:d=>{const r=(d.rows||[]).filter(x=>x.it);let t=0,over=0;r.forEach(x=>{const q=ogN(x.q),p=ogN(x.p),par=ogN(x.par),oh=ogN(x.oh);if(q!=null&&p!=null)t+=q*p;if(q!=null&&par!=null&&oh!=null&&q>Math.max(par-oh,0))over++;});
+   return [{l:'عدد الأصناف',v:r.length},{l:'إجمالي الطلب التقديري',v:t,u:'ر.س'},{l:'أصناف فوق المقترح',v:over,ev:over?'warn':''}];}},
+{k:'recv',g:'inv',ic:'🚚',t:'محضر الاستلام',d:'الكمية والحرارة والصلاحية لكل صنف عند الباب — المرفوض يُكتب سببه',mod:['m8'],
+ fields:[ogF('date','التاريخ','date'),ogF('time','وقت الوصول','time'),ogF('sup','المورد'),ogF('invno','رقم الفاتورة'),ogF('vt','حرارة صندوق السيارة °م','num'),ogF('by','المستلم')],
+ tbl:{t:'الأصناف',rows:8,cols:[{k:'it',l:'الصنف',w:'20%'},{k:'qo',l:'المطلوب',t:'num'},{k:'qr',l:'المستلم',t:'num'},{k:'tp',l:'الحرارة °م',t:'num'},{k:'ex',l:'الصلاحية',t:'date'},{k:'st',l:'القرار',t:'sel',o:['مقبول','مقبول بملاحظة','مرفوض']},{k:'n',l:'ملاحظة / سبب الرفض'}]},
+ sum:d=>{const r=(d.rows||[]).filter(x=>x.it);const rj=r.filter(x=>x.st==='مرفوض').length;const sh=r.filter(x=>ogN(x.qr)!=null&&ogN(x.qo)!=null&&ogN(x.qr)<ogN(x.qo)).length;
+   return [{l:'أصناف مستلمة',v:r.length},{l:'مرفوضة',v:rj,ev:rj?'bad':''},{l:'ناقصة عن المطلوب',v:sh,ev:sh?'warn':''}];}},
+{k:'supplier',g:'inv',ic:'🤝',t:'تقييم مورد',d:'تقييم دوري من 5 لكل معيار — النتيجة تقرر: معتمد، تحت المراقبة، أو بديل',mod:['m8'],
+ fields:[ogF('date','تاريخ التقييم','date'),ogF('sup','المورد'),ogF('cat','فئة التوريد'),ogF('period','الفترة المقيَّمة')],
+ sc:['الالتزام بمواعيد التوريد','مطابقة الكميات للطلب','جودة المنتج وثباته','حرارة النقل والتغليف','الصلاحية عند الاستلام','الالتزام بالأسعار المتفق عليها','سرعة معالجة المرتجعات','النظافة والتراخيص الصحية'],
+ notes:[['note','ملاحظات وإجراءات مطلوبة من المورد']],
+ sum:d=>{const s=ogScorePct(d,8);if(!s)return [{l:'النتيجة',v:null}];const p=s.pct;return [{l:'النتيجة',v:p,u:'%',ev:p>=85?'ok':p>=70?'warn':'bad'},{l:'القرار',s:p>=85?'✅ مورد معتمد':p>=70?'⚠️ تحت المراقبة':'⛔ ابحث عن بديل'},{l:'معايير مُقيَّمة',s:s.done+' من 8'}];}},
+/* ---------- قوائم الفحص اليومية ---------- */
+{k:'open',g:'chk',ic:'🌅',t:'قائمة الافتتاح',d:'قبل فتح الأبواب: الأمان، الحرارة، التجهيز، الفريق',mod:['m2','m27'],
+ fields:[ogF('date','التاريخ','date'),ogF('time','وقت الفحص','time'),ogF('branch','الفرع'),ogF('by','المسؤول')],
+ chk:['§ الأمان والمبنى','لا آثار اقتحام أو عبث بالأبواب والخزنة','الإنارة والتكييف والتهوية تعمل','مخارج الطوارئ مفتوحة وطفايات الحريق في مكانها',
+   '§ المطبخ والحرارة','ثلاجات التبريد بين 0 و5°م ومسجلة في السجل','الفريزرات عند −18°م أو أقل','معدات الطهي تعمل ومعايرة','أدوات الغسيل والتعقيم جاهزة بالتركيز الصحيح',
+   '§ التجهيز','قائمة التحضير (Prep) مكتملة حسب توقع المبيعات','لا أصناف منتهية أو بلا ملصق تاريخ','الصالة نظيفة والطاولات مجهزة',
+   '§ الفريق','الحضور مكتمل حسب جدول الورديات','الزي والنظافة الشخصية مطابقة','تم اجتماع ما قبل الوردية (العروض، الأصناف الناقصة، الأهداف)'],
+ notes:[['note','ملاحظات وإجراءات']],sum:d=>ogChkSum(d,14)},
+{k:'close',g:'chk',ic:'🌙',t:'قائمة الإغلاق',d:'لا يغادر آخر شخص قبل أن تُغلق كل البنود',mod:['m2','m27'],
+ fields:[ogF('date','التاريخ','date'),ogF('time','وقت الفحص','time'),ogF('branch','الفرع'),ogF('by','المسؤول')],
+ chk:['§ الطعام والتخزين','الأطعمة المتبقية مغطاة وعليها ملصق تاريخ ومبردة','لا طعام متروك خارج التبريد','أبواب الثلاجات والفريزرات مغلقة والحرارة مسجلة',
+   '§ النظافة','الأسطح والمعدات منظفة ومعقمة','الأرضيات والمصارف نظيفة','النفايات مُخرجة والحاويات نظيفة',
+   '§ الأمان','الغاز والمعدات غير الضرورية مطفأة','النقدية مطابقة والخزنة مغلقة','الأبواب والنوافذ مقفلة والإنذار مفعّل',
+   '§ التسليم','تسجيل الهدر وأحداث اليوم في التقرير اليومي','طلبات الغد مرسلة للموردين','ملاحظات التسليم للوردية الصباحية مكتوبة'],
+ notes:[['note','ملاحظات وإجراءات']],sum:d=>ogChkSum(d,12)},
+{k:'quality',g:'chk',ic:'⭐',t:'جولة الجودة',d:'تذوّق ونظرة ومقارنة بالمواصفة — أثناء الخدمة لا بعدها',mod:['m12','m13'],
+ fields:[ogF('date','التاريخ','date'),ogF('time','الوقت','time'),ogF('branch','الفرع'),ogF('by','المسؤول')],
+ chk:['§ المنتج','الأطباق مطابقة لصورة المواصفة وطريقة التقديم','الوزن والحصة مطابقة للوصفة القياسية','الطعم والملوحة والحرارة عند التقديم سليمة','المشروبات بالمقادير والمظهر القياسي',
+   '§ الخدمة','الترحيب خلال دقيقة من الدخول','زمن تحضير الطلب ضمن المعيار','متابعة رضا الضيف على الطاولة',
+   '§ البيئة','نظافة الصالة ودورات المياه','الموسيقى والإضاءة والحرارة مناسبة','قائمة الطعام نظيفة والأصناف الناقصة مُبلَّغ بها'],
+ notes:[['note','ملاحظات وإجراءات تصحيحية']],sum:d=>ogChkSum(d,10)},
+{k:'temp',g:'chk',ic:'🌡️',t:'سجل الحرارة',d:'ثلاث قراءات يوميًا لكل جهاز — أي قراءة خارج الحد يتبعها إجراء مكتوب',mod:['m4','m5'],
+ fields:[ogF('date','التاريخ','date'),ogF('branch','الفرع'),ogF('by','المسؤول')],
+ tbl:{t:'القراءات',rows:6,preset:[{dv:'ثلاجة المطبخ 1',lim:OG_LIM[0]},{dv:'ثلاجة المطبخ 2',lim:OG_LIM[0]},{dv:'الفريزر',lim:OG_LIM[1]},{dv:'ثلاجة العرض / البار',lim:OG_LIM[0]},{dv:'خط التحضير البارد',lim:OG_LIM[0]},{dv:'خزانة الحفظ الساخن',lim:OG_LIM[2]}],
+   cols:[{k:'dv',l:'الجهاز / الموقع',w:'20%'},{k:'lim',l:'الحد المسموح',t:'sel',o:OG_LIM},{k:'t1',l:'صباحًا °م',t:'num'},{k:'t2',l:'ظهرًا °م',t:'num'},{k:'t3',l:'مساءً °م',t:'num'},
+     {k:'ok',l:'الحالة',t:'calc',f:r=>{const s=[r.t1,r.t2,r.t3].map(v=>ogTempOk(r.lim||OG_LIM[0],v)).filter(x=>x!=null);return !s.length?null:(s.every(x=>x)?'✓ ضمن الحد':'⚠ خارج الحد');}},{k:'act',l:'الإجراء عند الخروج عن الحد'}]},
+ sum:d=>{const r=(d.rows||[]).filter(x=>x.dv);let n=0,bad=0,noAct=0;r.forEach(x=>{[x.t1,x.t2,x.t3].forEach(v=>{const o=ogTempOk(x.lim||OG_LIM[0],v);if(o!=null){n++;if(!o)bad++;}});
+   if([x.t1,x.t2,x.t3].some(v=>ogTempOk(x.lim||OG_LIM[0],v)===false)&&!x.act)noAct++;});
+   return [{l:'قراءات مسجلة',v:n},{l:'قراءات خارج الحد',v:bad,ev:bad?'bad':(n?'ok':'')},{l:'خروج بلا إجراء مكتوب',v:noAct,ev:noAct?'bad':''}];}},
+/* ---------- الفريق والجودة ---------- */
+{k:'shifts',g:'team',ic:'🗓️',t:'جدول الورديات',d:'اكتب الوردية بصيغة 8-16 (أو 8-12 / 18-22 للمقسَّمة) أو «راحة» — تُحسب الساعات تلقائيًا',mod:['m6'],
+ fields:[ogF('date','بداية الأسبوع (السبت)','date'),ogF('branch','الفرع'),ogF('by','أعدّه')],
+ tbl:{t:'الجدول',rows:8,cols:[{k:'nm',l:'الموظف',w:'14%'},{k:'rl',l:'الوظيفة'}].concat(OG_DAYS.map((x,i)=>({k:'d'+i,l:x}))).concat([{k:'h',l:'الساعات',t:'calc',f:r=>{let t=0;for(let i=0;i<7;i++)t+=ogHrs(r['d'+i]);return t||null;}}]),tot:['h']},
+ sum:d=>{const r=(d.rows||[]).filter(x=>x.nm);let t=0,over=0,noOff=0;r.forEach(x=>{let h=0,off=0;for(let i=0;i<7;i++){const v=x['d'+i]||'';h+=ogHrs(v);if(!ogHrs(v))off++;}t+=h;if(h>48)over++;if(!off)noOff++;});
+   return [{l:'عدد الموظفين',v:r.length},{l:'إجمالي الساعات',v:t},{l:'فوق 48 ساعة أسبوعيًا',v:over,ev:over?'bad':''},{l:'بلا يوم راحة',v:noOff,ev:noOff?'bad':''}];}},
+{k:'emp',g:'team',ic:'🧑‍🍳',t:'تقييم موظف',d:'تقييم من 5 مبني على ملاحظة فعلية — ينتهي بخطة تطوير لا بدرجة فقط',mod:['m6'],
+ fields:[ogF('date','التاريخ','date'),ogF('name','اسم الموظف'),ogF('role','الوظيفة'),ogF('period','فترة التقييم'),ogF('by','المقيِّم')],
+ sc:['الالتزام بالمواعيد والحضور','المظهر والنظافة الشخصية','تطبيق الإجراءات التشغيلية SOP','الالتزام بسلامة الغذاء','السرعة والإنتاجية','التعامل مع الضيوف','العمل بروح الفريق','تقبّل التوجيه والتعلّم'],
+ notes:[['str','نقاط القوة'],['imp','مجالات التحسين'],['plan','خطة التطوير والمتابعة']],
+ sum:d=>{const s=ogScorePct(d,8);if(!s)return [{l:'النتيجة',v:null}];const p=s.pct;return [{l:'النتيجة',v:p,u:'%',ev:p>=80?'ok':p>=60?'warn':'bad'},{l:'المستوى',s:p>=90?'متميز':p>=80?'جيد جدًا':p>=60?'يحتاج تطوير':'دون المستوى — خطة تحسين عاجلة'},{l:'معايير مُقيَّمة',s:s.done+' من 8'}];}},
+{k:'branch',g:'team',ic:'🏪',t:'تقييم فرع (زيارة تدقيق)',d:'عشرة محاور من 5 — الدرجة تقود خطة إجراءات بمسؤول وموعد',mod:['m17'],
+ fields:[ogF('date','تاريخ الزيارة','date'),ogF('branch','الفرع'),ogF('mgr','مدير الفرع'),ogF('by','المدقق')],
+ sc:['النظافة العامة','سلامة الغذاء والحرارة','المخزون والتخزين','جودة المنتج وثبات المواصفة','خدمة العملاء','الفريق والمظهر','المعدات والصيانة','السجلات والتوثيق','الصحة والسلامة المهنية','المظهر الخارجي والواجهة'],
+ notes:[['good','ما يستحق الإشادة'],['gaps','أهم الملاحظات']],
+ tbl:{t:'خطة الإجراءات',rows:5,cols:[{k:'a',l:'الإجراء',w:'45%'},{k:'who',l:'المسؤول'},{k:'due',l:'الموعد',t:'date'}]},
+ sum:d=>{const s=ogScorePct(d,10);if(!s)return [{l:'النتيجة',v:null}];const p=s.pct;return [{l:'نتيجة الفرع',v:p,u:'%',ev:p>=85?'ok':p>=70?'warn':'bad'},{l:'التصنيف',s:p>=85?'✅ ممتاز':p>=70?'⚠️ مقبول — يحتاج متابعة':'⛔ زيارة متابعة خلال أسبوع'},{l:'محاور مُقيَّمة',s:s.done+' من 10'}];}},
+{k:'recipe',g:'team',ic:'🧮',t:'تكلفة وصفة',d:'تكلفة الحصة الحقيقية بعد نسبة الصافي، ونسبة تكلفة الطبق، والسعر المقترح',mod:['m10'],
+ fields:[ogF('name','اسم الطبق'),ogF('date','التاريخ','date'),ogF('yield','عدد الحصص الناتجة','num'),ogF('price','سعر البيع قبل الضريبة (ر.س)','num'),ogF('target','نسبة التكلفة المستهدفة %','num')],
+ tbl:{t:'المكونات',rows:8,cols:[{k:'it',l:'المكوّن',w:'24%'},{k:'q',l:'الكمية',t:'num'},{k:'u',l:'الوحدة'},{k:'p',l:'سعر الوحدة',t:'num'},{k:'y',l:'نسبة الصافي % (افتراضي 100)',t:'num'},
+   {k:'c',l:'التكلفة',t:'calc',f:r=>{const q=ogN(r.q),p=ogN(r.p),y=ogN(r.y)||100;return q!=null&&p!=null?q*p/(y/100):null;}}],tot:['c']},
+ sum:d=>{const f=d.f||{};let t=0;(d.rows||[]).forEach(x=>{const q=ogN(x.q),p=ogN(x.p),y=ogN(x.y)||100;if(q!=null&&p!=null)t+=q*p/(y/100);});
+   const yl=ogN(f.yield)||1,pp=t/yl,fc=ogPct(pp,f.price),tg=ogN(f.target);
+   return [{l:'تكلفة الوصفة كاملة',v:t,u:'ر.س'},{l:'تكلفة الحصة',v:t?pp:null,u:'ر.س'},{l:'نسبة تكلفة الطبق',v:fc,u:'%',ev:ogEv(fc,tg)},{l:'السعر المقترح للمستهدف',v:(t&&tg)?pp/(tg/100):null,u:'ر.س'}];}}
+];
+const OG_BY={}; OG_FORMS.forEach(f=>OG_BY[f.k]=f);
+
+let OG_DOCS=[], OG_TAB='forms', OG_CUR=null, OG_UID='', OG_WEEK='', OG_LQ='', OG_LF='';
+
+/* ---------- التحميل ---------- */
+async function loadTools(){
+  const view=document.getElementById('tools-view');
+  if(!view.dataset.init){
+    view.dataset.init='1';
+    view.innerHTML='<div class="og-hero"><div><h1>🧰 حقيبة مدير التشغيل</h1><p>نماذج عمل جاهزة تملؤها من الفرع مباشرة، تُحفظ في ملفك وتُطبع فارغة أو ممتلئة — ولوحة مؤشرات أسبوعية تُبنى تلقائيًا من تقاريرك اليومية.</p></div></div>'+
+      '<div class="pr-tabs"><button id="ogtab-forms" class="on" onclick="ogTab(\'forms\')">🗂️ النماذج</button><button id="ogtab-dash" onclick="ogTab(\'dash\')">📈 لوحة المؤشرات الأسبوعية</button><button id="ogtab-recs" onclick="ogTab(\'recs\')">📁 سجلاتي<span class="c" id="og-cnt"></span></button></div>'+
+      '<div id="og-body"><div class="iv-empty">جارٍ التحميل…</div></div>';
+  }
+  try{
+    const admin=isAdminUser();
+    const qs=await (admin?db.collection('toolkit').get():db.collection('toolkit').where('createdBy.uid','==',ME.uid).get());
+    OG_DOCS=[]; qs.forEach(x=>OG_DOCS.push({id:x.id,...x.data()}));
+    OG_DOCS.sort((a,b)=>((b.date||'').localeCompare(a.date||''))||(tsMs(b.updatedAt)-tsMs(a.updatedAt)));
+    if(admin&&!OG_UID){const own=OG_DOCS.find(x=>x.createdBy&&x.createdBy.uid===ME.uid);OG_UID=own?ME.uid:((OG_DOCS[0]&&OG_DOCS[0].createdBy&&OG_DOCS[0].createdBy.uid)||ME.uid);}
+    renderTools();
+  }catch(e){
+    OG_DOCS=[]; renderTools();
+    const b=document.getElementById('og-body'); if(b) b.insertAdjacentHTML('afterbegin','<div class="h-note" style="color:#9c231b">تعذر تحميل سجلاتك المحفوظة: '+escH(e.code||e.message)+' — تأكد من نشر قواعد Firestore الجديدة (مجموعة toolkit). يمكنك فتح النماذج وطباعتها الآن.</div>');
+  }
+}
+function ogTab(t){OG_TAB=t;renderTools();}
+function ogMine(){const admin=isAdminUser();return OG_DOCS.filter(x=>!admin||!OG_UID||(x.createdBy&&x.createdBy.uid===OG_UID));}
+function ogModLinks(f){
+  return (f.mod||[]).map(m=>{const h=document.querySelector('#'+m+' .mhead h2'),n=document.querySelector('#'+m+' .mnum');
+    return '<a class="og-mod" onclick="closeItem();goUnit(\''+m+'\')">📘 الوحدة '+(n?n.textContent:m.slice(1))+(h?' — '+escH(h.textContent):'')+'</a>';}).join(' ');
+}
+function renderTools(){
+  ['forms','dash','recs'].forEach(t=>{const b=document.getElementById('ogtab-'+t);if(b)b.classList.toggle('on',OG_TAB===t);});
+  const c=document.getElementById('og-cnt'); if(c) c.textContent=OG_DOCS.length?String(OG_DOCS.length):'';
+  const body=document.getElementById('og-body'); if(!body) return;
+  if(OG_TAB==='dash'){body.innerHTML='<div id="og-dash"></div>';renderTkDash();return;}
+  if(OG_TAB==='recs'){renderTkRecs(body);return;}
+  const mine=ogMine(), wk=ogWeekStart(todayISO());
+  const dailyWk=mine.filter(x=>x.form==='daily'&&x.date>=wk&&x.date<=ogAdd(wk,6)).length;
+  let openA=0; const lastAct=mine.find(x=>x.form==='actions'); if(lastAct) openA=(lastAct.rows||[]).filter(r=>r.a&&r.st!=='مغلق').length;
+  let h='<div class="iv-stats"><div class="ks"><b>16</b><span>نموذج عمل</span></div><div class="ks"><b>'+mine.length+'</b><span>سجل محفوظ</span></div><div class="ks"><b>'+dailyWk+'/7</b><span>تقارير يومية هذا الأسبوع</span></div><div class="ks"><b>'+openA+'</b><span>إجراءات مفتوحة</span></div></div>';
+  h+='<div class="h-note" style="margin:-4px 0 16px">اختر النموذج ← «+ جديد» لتملأه وتحفظه في ملفك، أو «🖨️ فارغ» لطباعته ورقيًا وتعليقه في الفرع. كل نموذج مرتبط بالوحدة التي تشرحه.</div>';
+  OG_GRP.forEach(g=>{
+    h+='<div class="og-grp"><h2>'+g.ic+' '+g.t+'</h2><div class="og-cards">';
+    OG_FORMS.filter(f=>f.g===g.k).forEach(f=>{
+      const n=mine.filter(x=>x.form===f.k).length;
+      h+='<div class="og-card"><div class="og-ic">'+f.ic+'</div><h3>'+f.t+(n?'<span class="og-n">'+n+'</span>':'')+'</h3><p>'+f.d+'</p><div class="og-btns">'+
+        (f.special==='dash'?'<button onclick="ogTab(\'dash\')">افتح اللوحة</button>':'<button onclick="ogOpen(\''+f.k+'\',null)">+ جديد</button><button class="sec" onclick="ogPrint(\''+f.k+'\',null)">🖨️ فارغ</button>'+(n?'<button class="sec" onclick="OG_LF=\''+f.k+'\';ogTab(\'recs\')">السجلات</button>':''))+'</div></div>';
+    });
+    h+='</div></div>';
+  });
+  body.innerHTML=h;
+}
+function ogUidSel(cb){
+  if(!isAdminUser()) return '';
+  const m={}; m[ME.uid]='أنا ('+whoName()+')'; OG_DOCS.forEach(x=>{if(x.createdBy&&x.createdBy.uid&&!m[x.createdBy.uid]) m[x.createdBy.uid]=x.createdBy.name||x.createdBy.email;});
+  return '<select onchange="OG_UID=this.value;'+cb+'()">'+Object.keys(m).map(u=>'<option value="'+u+'"'+(OG_UID===u?' selected':'')+'>'+escH(m[u])+'</option>').join('')+'</select>';
+}
+function ogTitle(x){const f=OG_BY[x.form]||{};const ff=x.f||{};const extra=ff.name||ff.sup||ff.branch||'';return (f.t||x.form)+(extra?' — '+extra:'');}
+function renderTkRecs(body){
+  const list=ogMine().filter(x=>(!OG_LF||x.form===OG_LF)&&(!OG_LQ||JSON.stringify(x).indexOf(OG_LQ)>-1));
+  let h='<div class="iv-bar"><input placeholder="ابحث في سجلاتك…" value="'+escH(OG_LQ)+'" oninput="OG_LQ=this.value;clearTimeout(window._ogq);window._ogq=setTimeout(()=>{renderTools();const i=document.querySelector(\'#og-body .iv-bar input\');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},350)">'+
+    '<select onchange="OG_LF=this.value;renderTools()"><option value="">كل النماذج</option>'+OG_FORMS.filter(f=>!f.special).map(f=>'<option value="'+f.k+'"'+(OG_LF===f.k?' selected':'')+'>'+f.t+'</option>').join('')+'</select>'+ogUidSel('renderTools')+'</div>';
+  if(!list.length) h+='<div class="iv-empty">لا سجلات بعد'+(OG_LF?' لهذا النموذج':'')+' — افتح أي نموذج من «النماذج» واحفظه ليظهر هنا</div>';
+  else h+='<div class="og-recs">'+list.map(x=>{const f=OG_BY[x.form]||{};const s=f.sum?f.sum(x).find(y=>y.ev||y.s):null;
+    return '<div class="og-rec" onclick="ogOpen(\''+x.form+'\',\''+x.id+'\')"><span class="ic">'+(f.ic||'📄')+'</span><div><b>'+escH(ogTitle(x))+'</b><small>'+fmtD(x.date)+(isAdminUser()&&x.createdBy?' · '+escH(x.createdBy.name||''):'')+'</small></div>'+
+      (s?'<span class="og-pill '+(s.ev||'')+'">'+escH(s.l)+': '+(s.s!=null?escH(s.s):fmtN(s.v,1)+(s.u?' '+s.u:''))+'</span>':'')+'</div>';}).join('')+'</div>';
+  body.innerHTML=h;
+}
+
+/* ---------- فتح النموذج ---------- */
+function ogOpen(k,id){
+  const f=OG_BY[k]; if(!f) return;
+  const src=id?OG_DOCS.find(x=>x.id===id):null;
+  OG_CUR=src?JSON.parse(JSON.stringify(src)):{form:k,f:{date:todayISO()},rows:[],checks:[],scores:[],notes:{}};
+  OG_CUR.f=OG_CUR.f||{}; OG_CUR.notes=OG_CUR.notes||{}; OG_CUR.checks=OG_CUR.checks||[]; OG_CUR.scores=OG_CUR.scores||[]; OG_CUR.rows=OG_CUR.rows||[];
+  if(!src){
+    if(f.tbl){OG_CUR.rows=f.tbl.preset?f.tbl.preset.map(r=>Object.assign({},r)):[];while(OG_CUR.rows.length<f.tbl.rows)OG_CUR.rows.push({});}
+    if(k==='shifts') OG_CUR.f.date=ogWeekStart(todayISO());
+    const last=OG_DOCS.find(x=>x.createdBy&&x.createdBy.uid===ME.uid&&x.f&&x.f.branch); if(last&&f.fields&&f.fields.some(z=>z.k==='branch')) OG_CUR.f.branch=last.f.branch;
+  }else if(f.tbl){while(OG_CUR.rows.length<f.tbl.rows)OG_CUR.rows.push({});}
+  const ro=!!(src&&src.createdBy&&src.createdBy.uid!==ME.uid); OG_CUR._ro=ro;
+  const dis=ro?' disabled':'';
+  let h='<div class="imod-head"><h2>'+f.ic+' '+f.t+'</h2><button class="x" onclick="closeItem()">إغلاق ✕</button></div>';
+  h+='<div class="imod-sec og-intro"><div>'+f.d+'</div><div style="margin-top:6px">'+ogModLinks(f)+'</div>'+(ro&&src.createdBy?'<div class="h-note" style="margin-top:8px">سجل المتدرب: <b>'+escH(src.createdBy.name||src.createdBy.email||'')+'</b> — عرض فقط</div>':'')+'</div>';
+  if(f.fields) h+='<div class="imod-sec"><h3>البيانات</h3><div class="fgrid">'+f.fields.map(z=>'<div><label>'+z.l+'</label>'+ogInp('ogFv(\''+z.k+'\',this.value)',z,OG_CUR.f[z.k],dis)+'</div>').join('')+'</div></div>';
+  if(f.notes) h+=ogNotesHTML(f.notes,dis);
+  if(f.chk) h+='<div class="imod-sec"><h3>البنود <small class="og-hint">✓ مطابق · ✗ غير مطابق · — لا ينطبق</small></h3><div id="og-chk">'+ogChkHTML(f,dis)+'</div></div>';
+  if(f.sc) h+='<div class="imod-sec"><h3>التقييم <small class="og-hint">1 ضعيف · 3 مقبول · 5 ممتاز</small></h3><div id="og-sc">'+ogScHTML(f,dis)+'</div></div>';
+  if(f.tbl) h+='<div class="imod-sec"><h3>'+f.tbl.t+'</h3><div id="og-tbl">'+ogTblHTML(f,dis)+'</div>'+(ro?'':'<button class="og-add" onclick="ogAddRow()">+ إضافة سطر</button>')+'</div>';
+  if(f.notes2) h+=ogNotesHTML(f.notes2,dis);
+  h+='<div class="imod-sec og-sumsec"><h3>📊 الملخص المحسوب</h3><div id="og-sum" class="og-sum"></div></div>';
+  h+='<div class="imod-actions">'+(ro?'':'<button style="background:var(--red);color:#fff" onclick="ogSave()">💾 حفظ</button>')+
+    '<button style="background:var(--beige-deep);color:var(--ink)" onclick="ogPrint(\''+k+'\',\'cur\')">🖨️ طباعة</button>'+
+    (src&&!ro?'<button style="background:#fbe9e7;color:#9c231b" onclick="ogDel()">🗑️ حذف</button>':'')+
+    '<span id="pmod-msg" style="align-self:center;font-weight:700;font-size:13.5px"></span></div>';
+  OG_CUR._id=id||null;
+  const box=document.getElementById('imod-box'); box.innerHTML=h; document.getElementById('imodal').classList.add('on');
+  ogCalc();
+}
+function ogNotesHTML(ns,dis){return '<div class="imod-sec">'+ns.map(n=>'<div class="fw"><label>'+n[1]+'</label><textarea rows="2"'+dis+' oninput="OG_CUR.notes[\''+n[0]+'\']=this.value">'+escH(OG_CUR.notes[n[0]]||'')+'</textarea></div>').join('')+'</div>';}
+function ogInp(on,z,v,dis){
+  v=v==null?'':v;
+  if(z.t==='sel') return '<select'+dis+' onchange="'+on+'"><option value=""></option>'+z.o.map(o=>'<option'+(o===v?' selected':'')+'>'+escH(o)+'</option>').join('')+'</select>';
+  const ty=z.t==='date'?'date':z.t==='time'?'time':'text';
+  return '<input type="'+ty+'"'+(z.t==='num'?' inputmode="decimal"':'')+' value="'+escH(v)+'"'+dis+' oninput="'+on+'">';
+}
+function ogFv(k,v){OG_CUR.f[k]=v;ogCalc();}
+function ogTblHTML(f,dis){
+  const cols=f.tbl.cols;
+  let h='<div class="og-tw"><table class="og-t"><thead><tr><th style="width:28px">#</th>'+cols.map(c=>'<th'+(c.w?' style="width:'+c.w+'"':'')+'>'+c.l+'</th>').join('')+'</tr></thead><tbody>';
+  OG_CUR.rows.forEach((r,i)=>{
+    h+='<tr><td class="og-i">'+(i+1)+'</td>'+cols.map(c=>c.t==='calc'?'<td><span class="og-calc" id="ogcv-'+i+'-'+c.k+'">—</span></td>':'<td>'+ogInp('ogCell('+i+',\''+c.k+'\',this.value)',c,r[c.k],dis)+'</td>').join('')+'</tr>';
+  });
+  if(f.tbl.tot) h+='<tr class="og-tot"><td></td>'+cols.map((c,j)=>f.tbl.tot.includes(c.k)?'<td><b id="ogtot-'+c.k+'">—</b></td>':(j===0?'<td><b>الإجمالي</b></td>':'<td></td>')).join('')+'</tr>';
+  return h+'</tbody></table></div>';
+}
+function ogCell(i,k,v){OG_CUR.rows[i][k]=v;ogCalc();}
+function ogAddRow(){const f=OG_BY[OG_CUR.form];OG_CUR.rows.push({});document.getElementById('og-tbl').innerHTML=ogTblHTML(f,'');ogCalc();}
+function ogChkHTML(f,dis){
+  let i=-1;
+  return f.chk.map(s=>{
+    if(s[0]==='§') return '<div class="og-cs">'+s.slice(1).trim()+'</div>';
+    i++; const c=OG_CUR.checks[i]||{}; const b=(v,t)=>'<button'+dis+' class="'+v+(c.r===v?' on':'')+'" onclick="ogChk('+i+',\''+v+'\')">'+t+'</button>';
+    return '<div class="og-ci'+(c.r==='no'?' bad':'')+'" id="ogci-'+i+'"><span class="q">'+escH(s)+'</span><span class="og-rb">'+b('ok','✓')+b('no','✗')+b('na','—')+'</span>'+
+      '<input placeholder="ملاحظة'+(c.r==='no'?' — مطلوبة: ما الإجراء؟':'')+'" value="'+escH(c.n||'')+'"'+dis+' oninput="ogChkN('+i+',this.value)"></div>';
+  }).join('');
+}
+function ogChk(i,v){const c=OG_CUR.checks[i]||{};c.r=c.r===v?'':v;OG_CUR.checks[i]=c;document.getElementById('og-chk').innerHTML=ogChkHTML(OG_BY[OG_CUR.form],'');ogCalc();}
+function ogChkN(i,v){const c=OG_CUR.checks[i]||{};c.n=v;OG_CUR.checks[i]=c;}
+function ogScHTML(f,dis){
+  return f.sc.map((s,i)=>{const v=OG_CUR.scores[i]||0;
+    return '<div class="og-si"><span class="q">'+escH(s)+'</span><span class="og-sb">'+[1,2,3,4,5].map(n=>'<button'+dis+' class="'+(v===n?'on':'')+'" onclick="ogSc('+i+','+n+')">'+n+'</button>').join('')+'</span></div>';}).join('');
+}
+function ogSc(i,n){OG_CUR.scores[i]=OG_CUR.scores[i]===n?0:n;for(let j=0;j<OG_BY[OG_CUR.form].sc.length;j++)if(OG_CUR.scores[j]==null)OG_CUR.scores[j]=0;document.getElementById('og-sc').innerHTML=ogScHTML(OG_BY[OG_CUR.form],'');ogCalc();}
+function ogCalc(){
+  const f=OG_BY[OG_CUR.form];
+  if(f.tbl){
+    const tot={};
+    OG_CUR.rows.forEach((r,i)=>f.tbl.cols.forEach(c=>{if(c.t!=='calc')return;const v=c.f(r);const el=document.getElementById('ogcv-'+i+'-'+c.k);
+      if(el){el.textContent=v==null?'—':(typeof v==='number'?fmtN(v):v);el.className='og-calc'+(typeof v==='string'&&v[0]==='⚠'?' bad':typeof v==='string'&&v[0]==='✓'?' ok':'');}
+      if(typeof v==='number')tot[c.k]=(tot[c.k]||0)+v;}));
+    (f.tbl.tot||[]).forEach(k=>{const el=document.getElementById('ogtot-'+k);if(el)el.textContent=tot[k]!=null?fmtN(tot[k]):'—';});
+  }
+  const el=document.getElementById('og-sum'); if(el&&f.sum) el.innerHTML=ogSumHTML(f.sum(OG_CUR));
+}
+function ogSumHTML(items){
+  return items.map(x=>'<div class="og-sv '+(x.ev||'')+'"><b>'+(x.s!=null?escH(x.s):(x.v==null?'—':fmtN(x.v,x.u==='%'?1:2)+(x.u?'<small> '+x.u+'</small>':'')))+'</b><span>'+(x.ev==='bad'?'⚠️ ':x.ev==='ok'?'✅ ':'')+x.l+'</span></div>').join('');
+}
+
+/* ---------- الحفظ والحذف ---------- */
+function ogClean(){
+  const f=OG_BY[OG_CUR.form];
+  const rows=(OG_CUR.rows||[]).filter(r=>f.tbl&&f.tbl.cols.some(c=>c.t!=='calc'&&c.k!=='lim'&&r[c.k]!=null&&String(r[c.k]).trim()!==''))
+    .map(r=>{const o={};f.tbl.cols.forEach(c=>{if(c.t!=='calc'&&r[c.k]!=null&&r[c.k]!=='')o[c.k]=r[c.k];});return o;});
+  const checks=[]; if(f.chk){const n=f.chk.filter(s=>s[0]!=='§').length;for(let i=0;i<n;i++){const c=OG_CUR.checks[i]||{};checks.push({r:c.r||'',n:c.n||''});}}
+  const scores=f.sc?f.sc.map((s,i)=>OG_CUR.scores[i]||0):[];
+  return {form:OG_CUR.form,date:OG_CUR.f.date||todayISO(),f:OG_CUR.f,rows:rows,checks:checks,scores:scores,notes:OG_CUR.notes};
+}
+async function ogSave(){
+  const f=OG_BY[OG_CUR.form]; const d=ogClean();
+  if(!d.f.date){exMsg('التاريخ مطلوب',1);return;}
+  if(f.chk){const miss=d.checks.filter(c=>c.r==='no'&&!c.n).length;if(miss){exMsg('اكتب الإجراء على كل بند غير مطابق ('+miss+')',1);return;}}
+  const ts=firebase.firestore.FieldValue.serverTimestamp();
+  try{
+    exMsg('جارٍ الحفظ…');
+    if(OG_CUR._id){await db.collection('toolkit').doc(OG_CUR._id).update(Object.assign({},d,{updatedAt:ts}));}
+    else{const ref=await db.collection('toolkit').add(Object.assign({},d,{createdAt:ts,updatedAt:ts,createdBy:{uid:ME.uid,name:whoName(),email:ME.email}}));OG_CUR._id=ref.id;}
+    const now={seconds:Date.now()/1000};
+    const i=OG_DOCS.findIndex(x=>x.id===OG_CUR._id);
+    const rec=Object.assign(i>-1?OG_DOCS[i]:{id:OG_CUR._id,createdBy:{uid:ME.uid,name:whoName(),email:ME.email}},d,{updatedAt:now});
+    if(i>-1)OG_DOCS[i]=rec;else OG_DOCS.unshift(rec);
+    OG_DOCS.sort((a,b)=>((b.date||'').localeCompare(a.date||''))||(tsMs(b.updatedAt)-tsMs(a.updatedAt)));
+    exMsg('✓ تم الحفظ في سجلاتك'); renderTools();
+  }catch(e){exMsg('تعذر الحفظ: '+(e.code||e.message),1);}
+}
+async function ogDel(){
+  if(!OG_CUR._id||!confirm('حذف هذا السجل نهائيًا؟')) return;
+  try{await db.collection('toolkit').doc(OG_CUR._id).delete();OG_DOCS=OG_DOCS.filter(x=>x.id!==OG_CUR._id);closeItem();renderTools();}
+  catch(e){exMsg('تعذر الحذف: '+(e.code||e.message),1);}
+}
+
+/* ---------- الطباعة (فارغ أو ممتلئ) ---------- */
+function ogPrint(k,which){
+  const f=OG_BY[k]; const d=which==='cur'?OG_CUR:{f:{},rows:[],checks:[],scores:[],notes:{}};
+  const blank=which!=='cur'; const e=v=>escH(v==null?'':v);
+  let h='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+e(f.t)+'</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet"><style>'+
+    '@page{size:A4;margin:12mm}body{font-family:Tajawal,Arial,sans-serif;color:#222;font-size:12.5px;margin:0}'+
+    'h1{font-size:20px;color:#0b353c;margin:0}.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #14545c;padding-bottom:6px;margin-bottom:10px}.top small{color:#666}'+
+    '.fl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 14px;margin-bottom:10px}.fl div{border-bottom:1px dotted #999;padding:4px 0;min-height:22px}.fl b{color:#14545c;font-size:11.5px;margin-left:6px}'+
+    'h3{font-size:13.5px;color:#14545c;margin:12px 0 5px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #888;padding:5px 6px;text-align:right;vertical-align:top}th{background:#e9f1f1;font-size:11.5px}td{height:20px}'+
+    '.cs td{background:#f3efe8;font-weight:700}.bx{display:inline-block;width:13px;height:13px;border:1.4px solid #444;margin:0 3px;vertical-align:middle;text-align:center;line-height:12px;font-size:11px}'+
+    '.nt{border:1px solid #888;min-height:46px;padding:5px 8px;white-space:pre-wrap}.sum{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.sum div{border:1px solid #14545c;border-radius:6px;padding:4px 10px}'+
+    '.ft{margin-top:14px;border-top:1px solid #ccc;padding-top:5px;font-size:10.5px;color:#777;display:flex;justify-content:space-between}</style></head><body>';
+  h+='<div class="top"><div><h1>'+f.ic+' '+e(f.t)+'</h1><small>'+e(f.d)+'</small></div><small>حقيبة مدير التشغيل</small></div>';
+  if(f.fields) h+='<div class="fl">'+f.fields.map(z=>'<div><b>'+e(z.l)+':</b>'+(blank?'':e(z.t==='date'?fmtD(d.f[z.k]):d.f[z.k]))+'</div>').join('')+'</div>';
+  const notes=ns=>ns.map(n=>'<h3>'+e(n[1])+'</h3><div class="nt">'+(blank?'':e(d.notes[n[0]]))+'</div>').join('');
+  if(f.notes) h+=notes(f.notes);
+  if(f.chk){let i=-1;h+='<h3>البنود</h3><table><tr><th>البند</th><th style="width:28%">مطابق / غير مطابق / لا ينطبق</th><th style="width:30%">ملاحظة / إجراء</th></tr>'+f.chk.map(s=>{if(s[0]==='§')return '<tr class="cs"><td colspan="3">'+e(s.slice(1).trim())+'</td></tr>';i++;const c=d.checks[i]||{};
+    return '<tr><td>'+e(s)+'</td><td><span class="bx">'+(c.r==='ok'?'✓':'')+'</span>✓ <span class="bx">'+(c.r==='no'?'✗':'')+'</span>✗ <span class="bx">'+(c.r==='na'?'—':'')+'</span>—</td><td>'+e(c.n)+'</td></tr>';}).join('')+'</table>';}
+  if(f.sc) h+='<h3>التقييم (1 ضعيف — 5 ممتاز)</h3><table><tr><th>المعيار</th>'+[1,2,3,4,5].map(n=>'<th style="width:7%;text-align:center">'+n+'</th>').join('')+'</tr>'+f.sc.map((s,i)=>'<tr><td>'+e(s)+'</td>'+[1,2,3,4,5].map(n=>'<td style="text-align:center">'+(d.scores[i]===n?'●':'○')+'</td>').join('')+'</tr>').join('')+'<tr><td><b>المجموع</b></td><td colspan="5">'+(blank?'':' ')+' / '+(f.sc.length*5)+'</td></tr></table>';
+  if(f.tbl){const cols=f.tbl.cols;let rows=blank?(f.tbl.preset?f.tbl.preset.map(r=>({dv:r.dv})):[]):(d.rows||[]).filter(r=>cols.some(c=>c.t!=='calc'&&c.k!=='lim'&&r[c.k]));
+    const min=blank?Math.max(f.tbl.rows+4,10):rows.length+2; while(rows.length<min)rows.push({});
+    h+='<h3>'+e(f.tbl.t)+'</h3><table><tr><th style="width:22px">#</th>'+cols.map(c=>'<th'+(c.w?' style="width:'+c.w+'"':'')+'>'+e(c.l)+'</th>').join('')+'</tr>'+
+      rows.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+cols.map(c=>{let v=c.t==='calc'?(blank?'':c.f(r)):r[c.k];if(c.k==='lim'&&blank)v='';if(typeof v==='number')v=fmtN(v);if(c.t==='date'&&v)v=fmtD(v);return '<td>'+e(v)+'</td>';}).join('')+'</tr>').join('')+'</table>';}
+  if(f.notes2) h+=notes(f.notes2);
+  if(!blank&&f.sum) h+='<h3>الملخص</h3><div class="sum">'+f.sum(d).map(x=>'<div>'+e(x.l)+': <b>'+(x.s!=null?e(x.s):(x.v==null?'—':fmtN(x.v,1)+(x.u?' '+x.u:'')))+'</b></div>').join('')+'</div>';
+  h+='<div class="ft"><span>التوقيع: ............................</span><span>Ops Training — ops-training.pages.dev</span></div>';
+  h+='<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>';
+  const w=window.open('','_blank'); if(!w){alert('اسمح بالنوافذ المنبثقة للطباعة');return;} w.document.open(); w.document.write(h); w.document.close();
+}
+
+/* ---------- لوحة المؤشرات الأسبوعية ---------- */
+function ogWeekStart(iso){const d=new Date(iso+'T12:00:00');const back=(d.getDay()+1)%7;d.setDate(d.getDate()-back);return ogISO(d);}
+function ogISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function ogAdd(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return ogISO(d);}
+function ogWeekAgg(ws,daily,only){
+  const days=[]; for(let i=0;i<7;i++){const dt=ogAdd(ws,i);const recs=(only&&!only[i])?[]:daily.filter(x=>x.date===dt);
+    const s=k=>{let t=null;recs.forEach(r=>{const v=ogN((r.f||{})[k]);if(v!=null)t=(t||0)+v;});return t;};
+    days.push({d:dt,n:recs.length,sales:s('sales'),inv:s('inv'),lh:s('lh'),lc:s('lc'),waste:s('waste'),cogs:s('cogs'),cmp:s('cmp')});}
+  const S=k=>{let t=null;days.forEach(x=>{if(x[k]!=null)t=(t||0)+x[k];});return t;};
+  const w={days:days,n:days.filter(x=>x.n).length,sales:S('sales'),inv:S('inv'),lh:S('lh'),lc:S('lc'),waste:S('waste'),cogs:S('cogs'),cmp:S('cmp')};
+  // النسب تُحسب فقط من الأيام التي سُجّل فيها البسط والمقام معًا
+  const R=(a,b)=>{let x=0,y=0,ok=false;days.forEach(q=>{if(q[a]!=null&&q[b]){x+=q[a];y+=q[b];ok=true;}});return ok?x/y:null;};
+  w.avg=R('sales','inv'); w.labor=R('lc','sales'); w.labor=w.labor==null?null:w.labor*100; w.wastep=R('waste','sales'); w.wastep=w.wastep==null?null:w.wastep*100;
+  w.food=R('cogs','sales'); w.food=w.food==null?null:w.food*100; w.splh=R('sales','lh');
+  return w;
+}
+function renderTkDash(){
+  const box=document.getElementById('og-dash'); if(!box) return;
+  if(!OG_WEEK) OG_WEEK=ogWeekStart(todayISO());
+  const daily=ogMine().filter(x=>x.form==='daily');
+  const cur=ogWeekAgg(OG_WEEK,daily), T=ogTg();
+  const prevFull=ogWeekAgg(ogAdd(OG_WEEK,-7),daily), prev=cur.n&&cur.n<7?ogWeekAgg(ogAdd(OG_WEEK,-7),daily,cur.days.map(x=>x.n>0)):prevFull;
+  let h='<div class="iv-bar og-db"><button class="sec" onclick="OG_WEEK=ogAdd(OG_WEEK,-7);renderTkDash()">→ الأسبوع السابق</button>'+
+    '<b>أسبوع '+fmtD(OG_WEEK)+' – '+fmtD(ogAdd(OG_WEEK,6))+'</b><button class="sec" onclick="OG_WEEK=ogAdd(OG_WEEK,7);renderTkDash()">الأسبوع التالي ←</button>'+
+    '<input type="date" value="'+OG_WEEK+'" onchange="if(this.value){OG_WEEK=ogWeekStart(this.value);renderTkDash()}" style="flex:0 0 auto;min-width:0">'+ogUidSel('renderTkDash')+
+    '<button onclick="ogOpen(\'daily\',null)">+ تقرير يومي</button><button class="sec" onclick="ogTargets()">⚙️ المستهدفات</button></div>';
+  h+='<div class="h-note" style="margin:-6px 0 14px">اللوحة تُحسب من «التقرير اليومي» — سُجّل هذا الأسبوع <b>'+cur.n+' من 7</b> أيام. السهم يقارن بنفس الأيام من الأسبوع السابق، واللون يقارن بالمستهدف.</div>';
+  const tile=(l,v,pv,u,ev,better)=>{let dl='';if(v!=null&&pv!=null&&pv!==0){const ch=(v-pv)/Math.abs(pv)*100;const good=better==='up'?ch>=0:ch<=0;dl='<i class="'+(Math.abs(ch)<0.5?'':good?'ok':'bad')+'">'+(ch>=0?'▲':'▼')+' '+fmtN(Math.abs(ch),1)+'%</i>';}
+    return '<div class="og-kt '+(ev||'')+'"><span>'+(ev==='bad'?'⚠️ ':ev==='ok'?'✅ ':'')+l+'</span><b>'+(v==null?'—':fmtN(v,u==='%'?1:0))+(v!=null&&u?'<small> '+u+'</small>':'')+'</b>'+dl+'</div>';};
+  h+='<div class="og-kts">'+
+    tile('المبيعات',cur.sales,prev.sales,'ر.س','','up')+tile('عدد الفواتير',cur.inv,prev.inv,'','','up')+tile('متوسط الفاتورة',cur.avg,prev.avg,'ر.س','','up')+
+    tile('نسبة العمالة',cur.labor,prev.labor,'%',ogEv(cur.labor,T.labor),'down')+tile('SPLH مبيعات/ساعة عمل',cur.splh,prev.splh,'ر.س',ogEv(cur.splh,ogN(T.splh),'high'),'up')+
+    tile('نسبة الهدر',cur.wastep,prev.wastep,'%',ogEv(cur.wastep,T.waste),'down')+(cur.food!=null||prev.food!=null?tile('نسبة تكلفة المواد',cur.food,prev.food,'%',ogEv(cur.food,T.food),'down'):'')+
+    tile('الشكاوى',cur.cmp,prev.cmp,'','','down')+'</div>';
+  const lbl=cur.days.map((x,i)=>OG_DAYS[i]);
+  h+='<div class="og-charts">';
+  h+='<div class="kchart"><div class="kc-bar"><b>المبيعات اليومية</b><span class="og-lg"><i style="background:#14545c"></i>هذا الأسبوع</span><span class="og-lg"><i style="background:#b9cfd1"></i>الأسبوع السابق</span></div>'+
+    ogBarsSVG(lbl,cur.days.map(x=>x.sales),prevFull.days.map(x=>x.sales),'ر.س')+'</div>';
+  h+='<div class="kchart"><div class="kc-bar"><b>نسبة العمالة اليومية %</b>'+(T.labor!==''?'<span class="badge tp">المستهدف ≤ '+T.labor+'%</span>':'')+'</div>'+
+    ogLineSVG(lbl,cur.days.map(x=>x.lc!=null&&x.sales?x.lc/x.sales*100:null),ogN(T.labor))+'</div>';
+  h+='<div class="kchart"><div class="kc-bar"><b>نسبة الهدر اليومية %</b>'+(T.waste!==''?'<span class="badge tp">المستهدف ≤ '+T.waste+'%</span>':'')+'</div>'+
+    ogLineSVG(lbl,cur.days.map(x=>x.waste!=null&&x.sales?x.waste/x.sales*100:null),ogN(T.waste))+'</div>';
+  const wk=[];for(let i=7;i>=0;i--){const ws=ogAdd(OG_WEEK,-7*i);const a=ogWeekAgg(ws,daily);wk.push({l:ws.slice(8,10)+'/'+ws.slice(5,7),v:a.sales});}
+  h+='<div class="kchart"><div class="kc-bar"><b>المبيعات الأسبوعية — آخر 8 أسابيع</b></div>'+ogBarsSVG(wk.map(x=>x.l),wk.map(x=>x.v),null,'ر.س')+'</div>';
+  h+='</div>';
+  h+='<details class="og-tbl-d"><summary>عرض الأرقام كجدول</summary><div class="og-tw"><table class="og-t"><thead><tr><th>اليوم</th><th>المبيعات</th><th>الفواتير</th><th>متوسط الفاتورة</th><th>العمالة %</th><th>SPLH</th><th>الهدر %</th><th>الشكاوى</th></tr></thead><tbody>'+
+    cur.days.map((x,i)=>'<tr><td>'+OG_DAYS[i]+' '+fmtD(x.d).slice(0,5)+'</td><td>'+fmtN(x.sales,0)+'</td><td>'+fmtN(x.inv,0)+'</td><td>'+fmtN(ogDiv(x.sales,x.inv),1)+'</td><td>'+fmtN(x.lc!=null&&x.sales?x.lc/x.sales*100:null,1)+'</td><td>'+fmtN(ogDiv(x.sales,x.lh),0)+'</td><td>'+fmtN(x.waste!=null&&x.sales?x.waste/x.sales*100:null,1)+'</td><td>'+fmtN(x.cmp,0)+'</td></tr>').join('')+
+    '</tbody></table></div></details>';
+  if(!daily.length) h+='<div class="iv-empty" style="margin-top:14px">لا تقارير يومية بعد — سجّل أول «تقرير يومي» وستمتلئ اللوحة تلقائيًا</div>';
+  box.innerHTML=h;
+}
+function ogTargets(){
+  const T=ogTg();
+  const a=prompt('المستهدفات — اكتبها مفصولة بفواصل:\nنسبة العمالة % ، نسبة الهدر % ، نسبة تكلفة المواد % ، SPLH (اتركه فارغًا إن لم يكن لديك رقم)',[T.labor,T.waste,T.food,T.splh].join(' ، '));
+  if(a==null) return; const p=a.split(/[,،]/).map(s=>s.trim());
+  const n=s=>{const v=ogN(s);return v==null?'':v;};
+  const t={labor:n(p[0]),waste:n(p[1]),food:n(p[2]),splh:n(p[3])};
+  try{localStorage.setItem('hops_og_tg',JSON.stringify(t));}catch(e){}
+  renderTkDash();
+}
+function ogBarsSVG(labels,vals,ghost,u){
+  if(!vals.some(v=>v!=null)&&!(ghost&&ghost.some(v=>v!=null))) return '<div class="np-empty">لا بيانات لهذه الفترة</div>';
+  const W=680,H=230,pl=56,pr=12,pt=14,pb=32,n=labels.length,cw=(W-pl-pr)/n;
+  const mx=Math.max(1,...vals.map(v=>v||0),...(ghost||[]).map(v=>v||0))*1.12;
+  const Y=v=>pt+(H-pt-pb)*(1-v/mx);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" font-family="Tajawal,sans-serif" font-size="11">';
+  for(let g=0;g<=4;g++){const v=mx*g/4,y=Y(v);s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#e0d5c5" stroke-dasharray="2 3"/><text x="'+(pl-6)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" fill="#5c534e">'+fmtN(v,0)+'</text>';}
+  const bw=ghost?Math.min(26,cw*.32):Math.min(38,cw*.55);
+  const bar=(x,v,c,tt)=>{if(v==null)return '';const y=Y(v),h=Math.max(0,H-pb-y),r=Math.min(4,h,bw/2);
+    return '<path d="M'+x+','+(H-pb)+'V'+(y+r)+'Q'+x+','+y+' '+(x+r)+','+y+'H'+(x+bw-r)+'Q'+(x+bw)+','+y+' '+(x+bw)+','+(y+r)+'V'+(H-pb)+'Z" fill="'+c+'"><title>'+tt+': '+fmtN(v,0)+' '+u+'</title></path>';};
+  labels.forEach((l,i)=>{
+    const cx=W-pr-cw*i-cw/2;
+    if(ghost){s+=bar(cx+1,ghost[i],'#b9cfd1',l+' — الأسبوع السابق')+bar(cx-bw-1,vals[i],'#14545c',l+' — هذا الأسبوع');}
+    else s+=bar(cx-bw/2,vals[i],'#14545c',l);
+    if(vals[i]!=null&&!ghost) s+='<text x="'+cx.toFixed(1)+'" y="'+(Y(vals[i])-6).toFixed(1)+'" text-anchor="middle" fill="#2b2320" font-weight="700">'+fmtN(vals[i],0)+'</text>';
+    s+='<text x="'+cx.toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" fill="#5c534e">'+l+'</text>';
+  });
+  return s+'<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" stroke="#a89a88"/></svg>';
+}
+function ogLineSVG(labels,vals,tg){
+  if(!vals.some(v=>v!=null)) return '<div class="np-empty">لا بيانات لهذه الفترة</div>';
+  const W=680,H=200,pl=44,pr=12,pt=16,pb=30,n=labels.length,cw=(W-pl-pr)/n;
+  let mx=Math.max(...vals.filter(v=>v!=null),tg||0)*1.25; if(mx<=0)mx=1;
+  const X=i=>W-pr-cw*i-cw/2, Y=v=>pt+(H-pt-pb)*(1-v/mx);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" font-family="Tajawal,sans-serif" font-size="11">';
+  for(let g=0;g<=4;g++){const v=mx*g/4,y=Y(v);s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#e0d5c5" stroke-dasharray="2 3"/><text x="'+(pl-6)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" fill="#5c534e">'+fmtN(v,1)+'</text>';}
+  if(tg!=null){const y=Y(tg);s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#8a5a00" stroke-width="1.5" stroke-dasharray="6 4"/>';}
+  let seg=[]; const segs=[]; vals.forEach((v,i)=>{if(v==null){if(seg.length)segs.push(seg);seg=[];}else seg.push(X(i).toFixed(1)+','+Y(v).toFixed(1));}); if(seg.length)segs.push(seg);
+  segs.forEach(p=>{if(p.length>1)s+='<polyline fill="none" stroke="#14545c" stroke-width="2" stroke-linejoin="round" points="'+p.join(' ')+'"/>';});
+  vals.forEach((v,i)=>{s+='<text x="'+X(i).toFixed(1)+'" y="'+(H-9)+'" text-anchor="middle" fill="#5c534e">'+labels[i]+'</text>';if(v==null)return;
+    const bad=tg!=null&&v>tg; const c=bad?'#9c231b':'#14545c';
+    s+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="5" fill="'+c+'" stroke="#fffdf9" stroke-width="2"><title>'+labels[i]+': '+fmtN(v,1)+'%'+(bad?' — فوق المستهدف':'')+'</title></circle>'+
+      '<text x="'+X(i).toFixed(1)+'" y="'+(Y(v)-10).toFixed(1)+'" text-anchor="middle" fill="#2b2320" font-weight="700">'+fmtN(v,1)+(bad?' ⚠':'')+'</text>';});
+  return s+'</svg>';
+}
+
 async function loadPractice(){
   const view=document.getElementById('practice-view');
   if(!view.dataset.init){
@@ -7799,7 +8332,7 @@ if(hv&&window.MutationObserver){
 
 /* بحث سريع */
 var pal=$('x-pal'),q=$('x-q'),lst=$('x-list'),cur=0,items=[];
-var VIEWS=[['home','🏠','الرئيسية'],['manual','📘','الدليل التدريبي'],['items','🍽️','مكتبة الأصناف والوصفات'],['ops','📋','الإجراءات التشغيلية'],['posters','🪧','مكتبة الملصقات'],['practice','🧪','التطبيق العملي'],['support','🎫','الدعم والاستفسارات'],['profile','🎓','ملف المتدرب']];
+var VIEWS=[['home','🏠','الرئيسية'],['manual','📘','الدليل التدريبي'],['items','🍽️','مكتبة الأصناف والوصفات'],['ops','📋','الإجراءات التشغيلية'],['posters','🪧','مكتبة الملصقات'],['practice','🧪','التطبيق العملي'],['tools','🧰','حقيبة مدير التشغيل'],['support','🎫','الدعم والاستفسارات'],['profile','🎓','ملف المتدرب']];
 function build(){
   var a=VIEWS.map(function(v){return{t:v[1]+' '+v[2],k:'قسم',f:function(){showView(v[0]);}};});
   if(typeof MODS!=='undefined')MODS.forEach(function(m){var t=typeof unitTitle==='function'?unitTitle(m):m;a.push({t:'📖 '+t,k:'وحدة',f:function(){goUnit(m);}});});
